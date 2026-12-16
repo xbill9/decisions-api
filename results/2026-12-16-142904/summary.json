@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "when": "2026-12-16-142904",
+    "decision_model": "gemini-decision-2",
+    "flashlite_model": "gemini-3.5-flash-lite",
+    "flash_model": "gemini-3.8-flash",
+    "hydrogen_model": "gemini-4-hydrogen",
+    "gemma_model": null,
+    "seed": 7,
+    "backends": [
+      "decisions"
+    ]
+  },
+  "tickets": 48,
+  "backends": {
+    "decisions": {
+      "calls": 48,
+      "errors": 0,
+      "latency_s": {
+        "median": 0.1280681949974678,
+        "p90": 0.15336783940001625,
+        "min": 0.1035603380005341,
+        "max": 2.4724240630021086
+      },
+      "input_tokens_total": 16941,
+      "output_tokens_total": 0,
+      "accuracy": {
+        "dept": {
+          "correct": 44,
+          "of": 48,
+          "rate": 0.9166666666666666
+        },
+        "wants_refund": {
+          "correct": 48,
+          "of": 48,
+          "rate": 1.0
+        },
+        "urgency": {
+          "correct": 42,
+          "of": 48,
+          "rate": 0.875
+        },
+        "urgency_within_one": {
+          "correct": 48,
+          "of": 48,
+          "rate": 1.0
+        },
+        "all_three": {
+          "correct": 39,
+          "of": 48,
+          "rate": 0.8125
+        }
+      },
+      "cost_usd": 0.0016941,
+      "by_confidence": {
+        "dept": {
+          "conf>=0.7": {
+            "n": 41,
+            "correct": 40
+          },
+          "conf<0.7": {
+            "n": 7,
+            "correct": 4
+          }
+        },
+        "wants_refund": {
+          "conf>=0.7": {
+            "n": 48,
+            "correct": 48
+          },
+          "conf<0.7": {
+            "n": 0,
+            "correct": 0
+          }
+        },
+        "urgency": {
+          "conf>=0.7": {
+            "n": 19,
+            "correct": 19
+          },
+          "conf<0.7": {
+            "n": 29,
+            "correct": 23
+          }
+        }
+      }
+    }
+  }
+}
