@@ -12,8 +12,9 @@ returns the same answer shape, so the benchmark and the agent can swap them.
   flash      Gemini 3.8 Flash, same
   hydrogen   Gemini 4 Hydrogen, same
 
-REST is used for the Decisions API on purpose: google-adk 2.x pins
-google-genai<3, and the SDK's client.decisions needs google-genai>=3.2.
+REST is used for the Decisions API so latency stays comparable across runs. The
+SDK's client.decisions (google-genai>=3.2) also works: google-adk 2.16.1 accepts
+google-genai>=2.34,<4.
 """
 
 from __future__ import annotations

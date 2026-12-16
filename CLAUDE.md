@@ -8,9 +8,10 @@ benchmark against Gemini 3.8 Flash, Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite and
 
 ## Decisions API
 
-- Call it over REST (`POST /v1beta/decisions`, header `x-goog-api-key`), as `decide.decisions()` does.
-  Do **not** switch to `client.decisions.create()` and do **not** upgrade `google-genai`: the SDK method
-  needs `google-genai>=3.2`, and `google-adk` 2.x pins `google-genai<3`, so upgrading breaks the agent.
+- Call it over REST (`POST /v1beta/decisions`, header `x-goog-api-key`), as `decide.decisions()` does, so
+  measured latency stays comparable with every earlier run. The SDK's `client.decisions.create()` (needs
+  `google-genai>=3.2`) also works now: google-adk 2.16.1 accepts `google-genai>=2.34,<4`, and 3.9.0 is
+  installed with `client.decisions` present (checked 2026-12-16). ADK no longer forces `google-genai<3`.
 - Key: `GEMINI_API_KEY`, else `GOOGLE_API_KEY`, else `~/gemini.key` (see `decide.api_key()`).
 - Answer shapes: `noul` is P(yes): 0–1 on decision-2, 0.01–0.99 on decision-1 — never assert the bounds; `choice` returns `choice` (there is no
   "winner" field) plus `probabilities`; `score` is a probability-weighted mean, not a level. Compare

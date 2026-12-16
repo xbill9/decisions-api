@@ -50,9 +50,9 @@ make smoke                         # one ticket through all three backends
 Gemma 4 E2B QAT Q4_0 GGUF, CPU only. Point `GEMMA_URL` at any other OpenAI-compatible server to use
 something else.
 
-The Decisions API is called over REST (`POST /v1beta/decisions`). The Python SDK's
-`client.decisions.create(...)` needs `google-genai>=3.2`, and `google-adk` 2.x pins
-`google-genai<3`, so REST keeps both in one environment.
+The Decisions API is called over REST (`POST /v1beta/decisions`), which keeps latency comparable
+across every run here. The Python SDK's `client.decisions.create(...)` needs `google-genai>=3.2`;
+google-adk 2.16.1 accepts `google-genai>=2.34,<4`, so the SDK route and ADK can share one environment.
 
 #### The agent
 
