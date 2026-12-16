@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "backends": [
+      "decisions1",
+      "decisions2"
+    ],
+    "counts": [
+      1,
+      10,
+      25,
+      50,
+      100
+    ],
+    "reps": 10,
+    "decision_model": "gemini-decision-1",
+    "decisions1": "gemini-decision-1",
+    "decisions2": "gemini-decision-2"
+  },
+  "decisions1": {
+    "1": {
+      "median_s": 0.22253650799757452,
+      "runs": 10
+    },
+    "10": {
+      "median_s": 0.2193125654994219,
+      "runs": 10
+    },
+    "25": {
+      "median_s": 0.2048975595025695,
+      "runs": 10
+    },
+    "50": {
+      "median_s": 0.2871044185012579,
+      "runs": 10
+    },
+    "100": {
+      "median_s": 0.28012366599796223,
+      "runs": 10
+    }
+  },
+  "decisions2": {
+    "1": {
+      "median_s": 0.1585802710033022,
+      "runs": 10
+    },
+    "10": {
+      "median_s": 0.17100696049965336,
+      "runs": 10
+    },
+    "25": {
+      "median_s": 0.18688874800136546,
+      "runs": 10
+    },
+    "50": {
+      "median_s": 0.2071060939997551,
+      "runs": 10
+    },
+    "100": {
+      "median_s": 0.259312565500295,
+      "runs": 10
+    }
+  }
+}

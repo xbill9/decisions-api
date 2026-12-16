@@ -49,13 +49,13 @@ def api_key() -> str:
 # --------------------------------------------------------------------------
 # 1. Decisions API
 # --------------------------------------------------------------------------
-def decisions(input_text: str, questions: dict) -> dict:
+def decisions(input_text: str, questions: dict, model: str | None = None) -> dict:
     """Returns {"answers": {...}, "usage": {...}, "latency_s": float}."""
     t0 = time.perf_counter()
     r = _http.post(
         f"{API}/decisions",
         headers={"x-goog-api-key": api_key()},
-        json={"model": DECISION_MODEL, "input": input_text, "questions": questions},
+        json={"model": model or DECISION_MODEL, "input": input_text, "questions": questions},
     )
     dt = time.perf_counter() - t0
     if r.status_code != 200:
@@ -221,7 +221,18 @@ def hydrogen(input_text: str, questions: dict) -> dict:
     return gemini(HYDROGEN_MODEL, input_text, questions, thinking="low")
 
 
-BACKENDS = {"decisions": decisions, "gemma": gemma, "flashlite": flashlite, "flash": flash, "hydrogen": hydrogen}
+def decisions1(input_text: str, questions: dict) -> dict:
+    return decisions(input_text, questions, "gemini-decision-1")
+
+
+def decisions2(input_text: str, questions: dict) -> dict:
+    return decisions(input_text, questions, "gemini-decision-2")
+
+
+# "decisions" follows DECISION_MODEL; decisions1/decisions2 pin a version, so one
+# run can interleave both.
+BACKENDS = {"decisions": decisions, "decisions1": decisions1, "decisions2": decisions2,
+            "gemma": gemma, "flashlite": flashlite, "flash": flash, "hydrogen": hydrogen}
 
 
 def pick(answer: dict):

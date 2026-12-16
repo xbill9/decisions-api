@@ -17,7 +17,7 @@ import json
 import statistics
 from pathlib import Path
 
-from decide import BACKENDS
+from decide import BACKENDS, DECISION_MODEL
 
 TICKET = ("Hi, I ordered the red blender (order #8812) on Monday with express shipping. It arrived "
           "today with a cracked jug and the receipt shows I was charged twice. I tried to log in to "
@@ -88,7 +88,9 @@ def main():
             summary.setdefault(b, {})[n] = {"median_s": med, "runs": len(lat)}
             cells.append(f"{1000 * med:,.0f} ms" if med is not None else "error")
         lines.append(f"| {n} | " + " | ".join(cells) + " |")
-    (out / "summary.json").write_text(json.dumps(summary, indent=2))
+    meta = {"backends": backends, "counts": counts, "reps": a.reps, "decision_model": DECISION_MODEL,
+            "decisions1": "gemini-decision-1", "decisions2": "gemini-decision-2"}
+    (out / "summary.json").write_text(json.dumps({"meta": meta, **summary}, indent=2))
     md = "\n".join(lines) + f"\n\nMedian of {a.reps} runs per cell.\n"
     (out / "summary.md").write_text(md)
     print(md)

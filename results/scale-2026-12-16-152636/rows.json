@@ -1,0 +1,1802 @@
+[
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 0,
+  "latency_s": 0.23606734700297238,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 0,
+  "latency_s": 0.1777773550056736,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 0,
+  "latency_s": 0.319038757996168,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 0,
+  "latency_s": 0.17452432199934265,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 0,
+  "latency_s": 0.28706624399637803,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 0,
+  "latency_s": 0.20169064599758713,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 0,
+  "latency_s": 0.36037245099578286,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 0,
+  "latency_s": 0.18508911899698433,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 0,
+  "latency_s": 0.3525190910004312,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 0,
+  "latency_s": 0.2740739820001181,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 1,
+  "latency_s": 0.25292604100104654,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 1,
+  "latency_s": 0.13764461000391748,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 1,
+  "latency_s": 0.21152598300250247,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 1,
+  "latency_s": 0.17769387799489778,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 1,
+  "latency_s": 0.21569367199845146,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 1,
+  "latency_s": 0.19582934000209207,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 1,
+  "latency_s": 0.3141330630023731,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 1,
+  "latency_s": 0.22738099200068973,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 1,
+  "latency_s": 0.242707988996699,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 1,
+  "latency_s": 0.23177673199825222,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 2,
+  "latency_s": 0.2727320060002967,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 2,
+  "latency_s": 0.15525434099981794,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 2,
+  "latency_s": 0.32426389399915934,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 2,
+  "latency_s": 0.17552345899457578,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 2,
+  "latency_s": 0.2063726870037499,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 2,
+  "latency_s": 0.21950944200216327,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 2,
+  "latency_s": 0.2904145819993573,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 2,
+  "latency_s": 0.20929020699986722,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 2,
+  "latency_s": 0.50396880399785,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 2,
+  "latency_s": 0.23456841699953657,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 3,
+  "latency_s": 0.1919501529991976,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 3,
+  "latency_s": 0.21189785299793584,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 3,
+  "latency_s": 0.24314228200091748,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 3,
+  "latency_s": 0.1920037890013191,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 3,
+  "latency_s": 0.31704585300030885,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 3,
+  "latency_s": 0.17794815600063885,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 3,
+  "latency_s": 0.21884299700468546,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 3,
+  "latency_s": 0.20492198099964298,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 3,
+  "latency_s": 0.2645946569973603,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 3,
+  "latency_s": 0.23835562300519086,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 4,
+  "latency_s": 0.22709435599972494,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 4,
+  "latency_s": 0.16190620100678643,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 4,
+  "latency_s": 0.1863078550013597,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 4,
+  "latency_s": 0.18638707899663132,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 4,
+  "latency_s": 0.2664910220046295,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 4,
+  "latency_s": 0.17542046100425068,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 4,
+  "latency_s": 0.19635598699824186,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 4,
+  "latency_s": 0.20054338299814845,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 4,
+  "latency_s": 0.22452264100138564,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 4,
+  "latency_s": 0.31823218100180384,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 5,
+  "latency_s": 0.26525057300023036,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 5,
+  "latency_s": 0.13353813700086903,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 5,
+  "latency_s": 0.4054884469951503,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 5,
+  "latency_s": 0.15848707799887052,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 5,
+  "latency_s": 0.1900808939972194,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 5,
+  "latency_s": 0.1590575220034225,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 5,
+  "latency_s": 0.28379425500315847,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 5,
+  "latency_s": 0.26141461999941384,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 5,
+  "latency_s": 0.3762584119976964,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 5,
+  "latency_s": 0.4825347829973907,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 6,
+  "latency_s": 0.16539062099764124,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 6,
+  "latency_s": 0.16290851999656297,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 6,
+  "latency_s": 0.1782997010013787,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 6,
+  "latency_s": 0.15390732800005935,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 6,
+  "latency_s": 0.2034224320013891,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 6,
+  "latency_s": 0.16781719400023576,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 6,
+  "latency_s": 0.1885739220015239,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 6,
+  "latency_s": 0.2566376050017425,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 6,
+  "latency_s": 0.22663280300184852,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 6,
+  "latency_s": 0.24455114900047192,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 7,
+  "latency_s": 0.17362265900010243,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 7,
+  "latency_s": 0.19481784499657806,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 7,
+  "latency_s": 0.18875528799981112,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 7,
+  "latency_s": 0.16748959899996407,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 7,
+  "latency_s": 0.16791133799415547,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 7,
+  "latency_s": 0.22662592800043058,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 7,
+  "latency_s": 0.4391388479998568,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 7,
+  "latency_s": 0.17937802000233205,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 7,
+  "latency_s": 0.3198945299955085,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 7,
+  "latency_s": 0.5850719209993258,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 8,
+  "latency_s": 0.2179786599954241,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 8,
+  "latency_s": 0.14020582100056345,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 8,
+  "latency_s": 0.22709914799634134,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 8,
+  "latency_s": 0.13802620200294768,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 8,
+  "latency_s": 0.1563716039963765,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 8,
+  "latency_s": 0.1749245810060529,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 8,
+  "latency_s": 0.2736814510062686,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 8,
+  "latency_s": 0.13877248800417874,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 8,
+  "latency_s": 0.23944156100333203,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 8,
+  "latency_s": 0.46934331299416954,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions1",
+  "n": 1,
+  "rep": 9,
+  "latency_s": 0.15623219499684637,
+  "usage": {
+   "total_tokens": 162,
+   "total_input_tokens": 162,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 162
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions2",
+  "n": 1,
+  "rep": 9,
+  "latency_s": 0.1428146660036873,
+  "usage": {
+   "total_tokens": 142,
+   "total_input_tokens": 142,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 142
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 1
+ },
+ {
+  "backend": "decisions1",
+  "n": 10,
+  "rep": 9,
+  "latency_s": 0.1866005240008235,
+  "usage": {
+   "total_tokens": 582,
+   "total_input_tokens": 582,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 582
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions2",
+  "n": 10,
+  "rep": 9,
+  "latency_s": 0.15604036999866366,
+  "usage": {
+   "total_tokens": 526,
+   "total_input_tokens": 526,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 526
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 10
+ },
+ {
+  "backend": "decisions1",
+  "n": 25,
+  "rep": 9,
+  "latency_s": 0.1796466710002278,
+  "usage": {
+   "total_tokens": 1284,
+   "total_input_tokens": 1284,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1284
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions2",
+  "n": 25,
+  "rep": 9,
+  "latency_s": 0.21308205999957863,
+  "usage": {
+   "total_tokens": 1168,
+   "total_input_tokens": 1168,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 1168
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 25
+ },
+ {
+  "backend": "decisions1",
+  "n": 50,
+  "rep": 9,
+  "latency_s": 0.3077178199964692,
+  "usage": {
+   "total_tokens": 2445,
+   "total_input_tokens": 2445,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2445
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions2",
+  "n": 50,
+  "rep": 9,
+  "latency_s": 0.21129281599860406,
+  "usage": {
+   "total_tokens": 2229,
+   "total_input_tokens": 2229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 2229
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 50
+ },
+ {
+  "backend": "decisions1",
+  "n": 100,
+  "rep": 9,
+  "latency_s": 0.2956526749985642,
+  "usage": {
+   "total_tokens": 4776,
+   "total_input_tokens": 4776,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4776
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ },
+ {
+  "backend": "decisions2",
+  "n": 100,
+  "rep": 9,
+  "latency_s": 0.2321271600012551,
+  "usage": {
+   "total_tokens": 4361,
+   "total_input_tokens": 4361,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 4361
+    }
+   ],
+   "total_output_tokens": 0
+  },
+  "answered": 100
+ }
+]
