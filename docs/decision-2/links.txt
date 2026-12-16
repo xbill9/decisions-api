@@ -1,0 +1,3 @@
+devto    = PENDING
+devto-gde = PENDING
+repo     = https://github.com/xbill9/decisions-api
