@@ -1,0 +1,15 @@
+Gemini Decision 2 vs Gemini Decision 1: Same Price, Sharper Answers
+
+Gemini Decision 2 replaces Decision 1 on the Gemini Decisions API at the same price. Six benchmark runs per model on 48 labelled support tickets, a 1 to 100 question latency test, new confidence cutoffs, and an ADK agent switched over and tested in the terminal and the web UI.
+
+What is in it:
+
+- 🟢 All three answers right on 39 of 48 tickets against 29 of 48 (p = 0.006348).
+- 🟢 Urgency right on 42 of 48 against 31 of 48: 11 tickets fixed, none broken (p = 0.0009766).
+- 🟢 Median 143 ms per ticket against 196 ms, with the faster median in every run.
+- 🟢 16,941 input tokens for the 48 tickets against 17,950, at the same $0.10 per 1M input tokens.
+
+dev.to (Google Developer Experts): https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j
+Medium: https://medium.com/@xbill999/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-87acf6ae6c4c
+Substack: https://xbill9.substack.com/p/gemini-decision-2-vs-gemini-decision
+GitHub: https://github.com/xbill9/decisions-api

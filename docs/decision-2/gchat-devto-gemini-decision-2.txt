@@ -1,0 +1,13 @@
+This article provides a step by step comparison of gemini-decision-2, the new model behind the Gemini Decisions API, against gemini-decision-1. The same 48 support tickets, the same three questions and the same ADK triage agent are run on both, so the two can be compared on accuracy, speed, confidence and what has to change in client code.
+
+https://github.com/xbill9/decisions-api
+
+Every figure below comes from requests sent on 2026-12-16, and every run's raw rows are in the repository.
+
+Dev.to is here: https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j
+
+Medium is here: https://medium.com/@xbill999/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-87acf6ae6c4c
+
+Substack is here: https://xbill9.substack.com/p/gemini-decision-2-vs-gemini-decision
+
+My LinkedIn post is here: https://www.linkedin.com/feed/update/urn:li:activity:7539089071868928000/

@@ -1,3 +1,6 @@
-devto    = https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j
+devto    = SKIP
 devto-gde = https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j
 repo     = https://github.com/xbill9/decisions-api
+medium   = https://medium.com/@xbill999/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-87acf6ae6c4c
+substack = https://xbill9.substack.com/p/gemini-decision-2-vs-gemini-decision
+linkedin = https://www.linkedin.com/feed/update/urn:li:activity:7539089071868928000/
