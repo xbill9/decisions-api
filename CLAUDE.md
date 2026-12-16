@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Demo of the Gemini Decisions API (`gemini-decision-1`): an ADK agent (`triage_agent/`), a 48-ticket
+Demo of the Gemini Decisions API (`gemini-decision-2` by default; `gemini-decision-1` for comparison): an ADK agent (`triage_agent/`), a 48-ticket
 benchmark against Gemini 3.8 Flash, Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite and Gemma 4 E2B (`bench.py`), and a 1→100-question latency test
 (`scale.py`). `make help` lists the commands.
 
@@ -12,7 +12,7 @@ benchmark against Gemini 3.8 Flash, Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite and
   Do **not** switch to `client.decisions.create()` and do **not** upgrade `google-genai`: the SDK method
   needs `google-genai>=3.2`, and `google-adk` 2.x pins `google-genai<3`, so upgrading breaks the agent.
 - Key: `GEMINI_API_KEY`, else `GOOGLE_API_KEY`, else `~/gemini.key` (see `decide.api_key()`).
-- Answer shapes: `noul` is P(yes) and is clamped to 0.01–0.99; `choice` returns `choice` (there is no
+- Answer shapes: `noul` is P(yes): 0–1 on decision-2, 0.01–0.99 on decision-1 — never assert the bounds; `choice` returns `choice` (there is no
   "winner" field) plus `probabilities`; `score` is a probability-weighted mean, not a level. Compare
   backends through `decide.pick()`, which takes the most likely level for `score`.
 - Question keys must match `[A-Za-z0-9_-]{1,64}`; 1–1,000 questions; 2–255 choice options.
@@ -33,6 +33,8 @@ benchmark against Gemini 3.8 Flash, Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite and
   runs — re-run `make bench` and update the README from the new summary. `wants_refund` is True only
   for an explicit ask for money back or a chargeback threat.
 - To re-run and publish results, use `/refresh-results`.
+- Agent cutoffs (`triage_agent/agent.py` `CUTOFFS`) are per model and per question. Switching or
+  re-labelling means re-deriving them with `cutoff.py` on a fresh bench run.
 
 ## Code
 

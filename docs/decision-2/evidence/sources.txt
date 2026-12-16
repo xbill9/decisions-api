@@ -1,0 +1,5 @@
+# Read on 2026-12-16
+https://aistudio.google.com/docs/models/gemini-decision-2   model page: noul 0..1, spread-aware score confidence, same price and limits
+https://aistudio.google.com/docs/models/gemini-decision-1   model page: noul 0.01..0.99
+https://aistudio.google.com/docs/decisions-api#calibration-migration   "isn't a drop-in swap for thresholded logic"; remove [0.01, 0.99] checks, recalibrate thresholds, calibrate with production batch shape
+https://aistudio.google.com/docs/rate-limits   decision-1 and decision-2 rows identical

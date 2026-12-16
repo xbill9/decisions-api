@@ -4,7 +4,7 @@ Every backend takes the same arguments as the Decisions API -- one shared
 `input` string and a `questions` dict of noul / choice / score specs -- and
 returns the same answer shape, so the benchmark and the agent can swap them.
 
-  decisions  POST /v1beta/decisions, model gemini-decision-1 (scores options,
+  decisions  POST /v1beta/decisions, model gemini-decision-2 (scores options,
              returns probabilities; no text generation)
   gemma      Gemma 4 E2B on a local llama-server, JSON constrained to the
              allowed answers
@@ -26,7 +26,7 @@ from pathlib import Path
 import httpx
 
 API = "https://generativelanguage.googleapis.com/v1beta"
-DECISION_MODEL = os.environ.get("DECISION_MODEL", "gemini-decision-1")
+DECISION_MODEL = os.environ.get("DECISION_MODEL", "gemini-decision-2")
 FLASHLITE_MODEL = os.environ.get("FLASHLITE_MODEL", "gemini-3.5-flash-lite")
 FLASH_MODEL = os.environ.get("FLASH_MODEL", "gemini-3.8-flash")
 HYDROGEN_MODEL = os.environ.get("HYDROGEN_MODEL", "gemini-4-hydrogen")

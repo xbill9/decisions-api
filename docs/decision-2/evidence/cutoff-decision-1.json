@@ -1,0 +1,235 @@
+{
+  "run": "2026-12-16-141207",
+  "model": "gemini-decision-1",
+  "n": 48,
+  "questions": {
+    "dept": {
+      "max_wrong_confidence": 0.9279270140340439,
+      "lowest_clean_cutoff": 0.9307742032282939,
+      "sweep": [
+        {
+          "cutoff": 0.5,
+          "through": 48,
+          "through_right": 46,
+          "to_person": 0,
+          "to_person_right": 0
+        },
+        {
+          "cutoff": 0.55,
+          "through": 46,
+          "through_right": 45,
+          "to_person": 2,
+          "to_person_right": 1
+        },
+        {
+          "cutoff": 0.6,
+          "through": 43,
+          "through_right": 42,
+          "to_person": 5,
+          "to_person_right": 4
+        },
+        {
+          "cutoff": 0.65,
+          "through": 42,
+          "through_right": 41,
+          "to_person": 6,
+          "to_person_right": 5
+        },
+        {
+          "cutoff": 0.7,
+          "through": 42,
+          "through_right": 41,
+          "to_person": 6,
+          "to_person_right": 5
+        },
+        {
+          "cutoff": 0.75,
+          "through": 42,
+          "through_right": 41,
+          "to_person": 6,
+          "to_person_right": 5
+        },
+        {
+          "cutoff": 0.8,
+          "through": 40,
+          "through_right": 39,
+          "to_person": 8,
+          "to_person_right": 7
+        },
+        {
+          "cutoff": 0.85,
+          "through": 38,
+          "through_right": 37,
+          "to_person": 10,
+          "to_person_right": 9
+        },
+        {
+          "cutoff": 0.9,
+          "through": 36,
+          "through_right": 35,
+          "to_person": 12,
+          "to_person_right": 11
+        },
+        {
+          "cutoff": 0.95,
+          "through": 31,
+          "through_right": 31,
+          "to_person": 17,
+          "to_person_right": 15
+        }
+      ]
+    },
+    "wants_refund": {
+      "max_wrong_confidence": 0.599735952246997,
+      "lowest_clean_cutoff": 0.6817039801490723,
+      "sweep": [
+        {
+          "cutoff": 0.5,
+          "through": 48,
+          "through_right": 47,
+          "to_person": 0,
+          "to_person_right": 0
+        },
+        {
+          "cutoff": 0.55,
+          "through": 48,
+          "through_right": 47,
+          "to_person": 0,
+          "to_person_right": 0
+        },
+        {
+          "cutoff": 0.6,
+          "through": 47,
+          "through_right": 47,
+          "to_person": 1,
+          "to_person_right": 0
+        },
+        {
+          "cutoff": 0.65,
+          "through": 47,
+          "through_right": 47,
+          "to_person": 1,
+          "to_person_right": 0
+        },
+        {
+          "cutoff": 0.7,
+          "through": 46,
+          "through_right": 46,
+          "to_person": 2,
+          "to_person_right": 1
+        },
+        {
+          "cutoff": 0.75,
+          "through": 46,
+          "through_right": 46,
+          "to_person": 2,
+          "to_person_right": 1
+        },
+        {
+          "cutoff": 0.8,
+          "through": 45,
+          "through_right": 45,
+          "to_person": 3,
+          "to_person_right": 2
+        },
+        {
+          "cutoff": 0.85,
+          "through": 44,
+          "through_right": 44,
+          "to_person": 4,
+          "to_person_right": 3
+        },
+        {
+          "cutoff": 0.9,
+          "through": 41,
+          "through_right": 41,
+          "to_person": 7,
+          "to_person_right": 6
+        },
+        {
+          "cutoff": 0.95,
+          "through": 37,
+          "through_right": 37,
+          "to_person": 11,
+          "to_person_right": 10
+        }
+      ]
+    },
+    "urgency": {
+      "max_wrong_confidence": 0.6992769562308133,
+      "lowest_clean_cutoff": 0.712688728694068,
+      "sweep": [
+        {
+          "cutoff": 0.5,
+          "through": 46,
+          "through_right": 30,
+          "to_person": 2,
+          "to_person_right": 1
+        },
+        {
+          "cutoff": 0.55,
+          "through": 39,
+          "through_right": 27,
+          "to_person": 9,
+          "to_person_right": 4
+        },
+        {
+          "cutoff": 0.6,
+          "through": 31,
+          "through_right": 25,
+          "to_person": 17,
+          "to_person_right": 6
+        },
+        {
+          "cutoff": 0.65,
+          "through": 29,
+          "through_right": 25,
+          "to_person": 19,
+          "to_person_right": 6
+        },
+        {
+          "cutoff": 0.7,
+          "through": 23,
+          "through_right": 23,
+          "to_person": 25,
+          "to_person_right": 8
+        },
+        {
+          "cutoff": 0.75,
+          "through": 18,
+          "through_right": 18,
+          "to_person": 30,
+          "to_person_right": 13
+        },
+        {
+          "cutoff": 0.8,
+          "through": 16,
+          "through_right": 16,
+          "to_person": 32,
+          "to_person_right": 15
+        },
+        {
+          "cutoff": 0.85,
+          "through": 15,
+          "through_right": 15,
+          "to_person": 33,
+          "to_person_right": 16
+        },
+        {
+          "cutoff": 0.9,
+          "through": 11,
+          "through_right": 11,
+          "to_person": 37,
+          "to_person_right": 20
+        },
+        {
+          "cutoff": 0.95,
+          "through": 3,
+          "through_right": 3,
+          "to_person": 45,
+          "to_person_right": 28
+        }
+      ]
+    }
+  }
+}

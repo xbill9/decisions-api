@@ -20,7 +20,7 @@ from pathlib import Path
 from decide import BACKENDS, DECISION_MODEL, FLASH_MODEL, FLASHLITE_MODEL, HYDROGEN_MODEL, pick
 from tickets import QUESTIONS, TICKETS
 
-PRICE_PER_M_INPUT = 0.10  # USD, gemini-decision-1, from the launch post; output is $0
+PRICE_PER_M_INPUT = 0.10  # USD, gemini-decision-1 and -2 (aistudio.google.com/docs/models); output is $0
 CONF = 0.7  # the routing threshold the Decisions docs use as an example
 
 

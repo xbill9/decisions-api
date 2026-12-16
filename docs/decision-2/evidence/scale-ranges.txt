@@ -1,0 +1,12 @@
+# per-cell latency range from results/scale-2026-12-16-152636/rows.json
+rows 100 errors 0 answered!=n 0
+decisions1 1 min 156 ms max 273 ms input tokens [162]
+decisions1 10 min 178 ms max 405 ms input tokens [582]
+decisions1 25 min 156 ms max 317 ms input tokens [1284]
+decisions1 50 min 189 ms max 439 ms input tokens [2445]
+decisions1 100 min 225 ms max 504 ms input tokens [4776]
+decisions2 1 min 134 ms max 212 ms input tokens [142]
+decisions2 10 min 138 ms max 192 ms input tokens [526]
+decisions2 25 min 159 ms max 227 ms input tokens [1168]
+decisions2 50 min 139 ms max 261 ms input tokens [2229]
+decisions2 100 min 232 ms max 585 ms input tokens [4361]

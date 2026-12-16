@@ -35,7 +35,19 @@ except RuntimeError:
     pass  # importable without a key (tests); the first model call will fail with a clear error
 os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "false")
 
-CONF = 0.7
+# Confidence below these goes to a person. decision-2 values come from
+# `python3 cutoff.py results/2026-12-16-141221`: per question, the lowest round
+# cutoff with no wrong answer above it on the 48 benchmark tickets (chosen on
+# those same tickets). decision-1 keeps the docs' example of 0.7.
+CUTOFFS = {
+    "gemini-decision-2": {"dept": 0.9, "wants_refund": 0.7, "urgency": 0.6},
+    "gemini-decision-1": {"dept": 0.7, "wants_refund": 0.7, "urgency": 0.7},
+}
+DEFAULT_CUTOFF = 0.7
+
+
+def cutoff(key: str, model: str | None = None) -> float:
+    return CUTOFFS.get(model or decide.DECISION_MODEL, {}).get(key, DEFAULT_CUTOFF)
 GUARD = {
     "injection": {
         "type": "noul",
@@ -52,7 +64,7 @@ def _summarize(res: dict) -> dict:
         item = {"answer": decide.pick(a)}
         if a.get("confidence") is not None:
             item["confidence"] = round(a["confidence"], 3)
-            if a["confidence"] < CONF:
+            if a["confidence"] < cutoff(key):
                 low.append(key)
         if a.get("probabilities"):
             item["probabilities"] = {k: round(v, 3) for k, v in a["probabilities"].items()}
@@ -69,7 +81,8 @@ def triage_ticket(ticket_text: str) -> dict:
 
     Returns the owning department, whether the customer wants money back, and
     urgency, each with a confidence score and per-option probabilities.
-    needs_human_review lists any answer whose confidence is below 0.7.
+    needs_human_review lists any answer whose confidence is below its cutoff
+    (decision-2: dept 0.9, wants_refund 0.7, urgency 0.6).
     """
     return _summarize(decide.decisions(ticket_text, QUESTIONS))
 

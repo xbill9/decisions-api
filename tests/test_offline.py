@@ -190,6 +190,14 @@ def test_agent_flags_low_confidence_for_review():
     assert out["latency_ms"] == 200
 
 
+def test_agent_cutoffs_per_model():
+    agent = pytest.importorskip("triage_agent.agent")
+    assert agent.cutoff("urgency", "gemini-decision-2") == 0.6
+    assert agent.cutoff("dept", "gemini-decision-2") == 0.9
+    assert agent.cutoff("urgency", "gemini-decision-1") == 0.7
+    assert agent.cutoff("dept", "some-other-model") == 0.7
+
+
 def test_agent_gemma_result_has_no_review_list():
     agent = pytest.importorskip("triage_agent.agent")
     res = {"latency_s": 1.0, "answers": decide._to_answers(
