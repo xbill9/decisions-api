@@ -3,3 +3,9 @@ https://aistudio.google.com/docs/models/gemini-decision-2   model page: noul 0..
 https://aistudio.google.com/docs/models/gemini-decision-1   model page: noul 0.01..0.99
 https://aistudio.google.com/docs/decisions-api#calibration-migration   "isn't a drop-in swap for thresholded logic"; remove [0.01, 0.99] checks, recalibrate thresholds, calibrate with production batch shape
 https://aistudio.google.com/docs/rate-limits   decision-1 and decision-2 rows identical
+# Values quoted from the model pages (env: none)
+price: $0.10 per 1M input tokens on the paid tier, both models; output 0 tokens
+input token limit 262,144, both models
+up to 1,000 questions per request; 2 to 255 options; 2 to 255 rubric levels, both models
+rate limits identical for both models (Free 200 RPM / 50,000 TPM / 10,000 RPD)
+decision-1 score confidence = max(probabilities.values()); decision-2 = spread-aware, 0 to 1

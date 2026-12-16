@@ -1,0 +1,4 @@
+# urgency miss direction, from rows.jsonl of one run per model (answers identical across all six runs)
+gemini-decision-1 misses 17 too high by one 17 too low by one 0 off by two 0
+gemini-decision-2 misses 6 too high by one 6 too low by one 0 off by two 0
+fixed by decision-2: 11 of which decision-1 was too high by one: 11
