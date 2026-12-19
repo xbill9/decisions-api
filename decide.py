@@ -8,6 +8,12 @@ returns the same answer shape, so the benchmark and the agent can swap them.
              returns probabilities; no text generation)
   gemma      Gemma 4 E2B on a local llama-server, JSON constrained to the
              allowed answers
+  gemma_qf     same, with the questions ahead of the ticket so the server's
+               prompt cache covers them
+  gemma_probs  same model and prompt order, no text generated: one read per
+               question of the probabilities of the allowed answer labels
+  gemma_jp, gemma_jp_qf  the JSON answers of gemma / gemma_qf, with only the
+               values read, as probabilities
   flashlite  Gemini 3.5 Flash-Lite via generateContent, JSON constrained the same way
   flash      Gemini 3.8 Flash, same
   hydrogen   Gemini 4 Hydrogen, same
@@ -20,6 +26,7 @@ google-genai>=2.34,<4.
 from __future__ import annotations
 
 import json
+import math
 import os
 import time
 from pathlib import Path
@@ -32,6 +39,8 @@ FLASHLITE_MODEL = os.environ.get("FLASHLITE_MODEL", "gemini-3.5-flash-lite")
 FLASH_MODEL = os.environ.get("FLASH_MODEL", "gemini-3.8-flash")
 HYDROGEN_MODEL = os.environ.get("HYDROGEN_MODEL", "gemini-4-hydrogen")
 GEMMA_URL = os.environ.get("GEMMA_URL", "http://127.0.0.1:8080")
+# Scale of adapter 0 on servers started with --lora; unset sends no "lora" field.
+GEMMA_LORA = os.environ.get("GEMMA_LORA")
 
 _http = httpx.Client(timeout=120)
 
@@ -144,12 +153,12 @@ def _to_answers(raw: dict, questions: dict) -> dict:
 # --------------------------------------------------------------------------
 # 2. Gemma 4 E2B on llama-server (OpenAI-compatible chat endpoint)
 # --------------------------------------------------------------------------
-def gemma(input_text: str, questions: dict) -> dict:
+def gemma(input_text: str, questions: dict, prompt: str | None = None) -> dict:
     t0 = time.perf_counter()
     r = _http.post(
         f"{GEMMA_URL}/v1/chat/completions",
         json={
-            "messages": [{"role": "user", "content": _prompt(input_text, questions)}],
+            "messages": [{"role": "user", "content": prompt or _prompt(input_text, questions)}],
             "temperature": 0,
             "max_tokens": 64 + 16 * len(questions),
             "response_format": {
@@ -157,6 +166,7 @@ def gemma(input_text: str, questions: dict) -> dict:
                 "json_schema": {"name": "answers", "schema": _schema(questions)},
             },
             "chat_template_kwargs": {"enable_thinking": False},
+            **_lora(),
         },
     )
     dt = time.perf_counter() - t0
@@ -172,6 +182,145 @@ def gemma(input_text: str, questions: dict) -> dict:
         },
         "latency_s": dt,
     }
+
+
+def _lora() -> dict:
+    return {} if GEMMA_LORA is None else {"lora": [{"id": 0, "scale": float(GEMMA_LORA)}]}
+
+
+def _questions_first(questions: dict) -> str:
+    """Everything that does not change between tickets, as one prefix."""
+    return _prompt("\0", questions).split("QUESTIONS:\n", 1)[1]
+
+
+def _qf_prompt(input_text: str, questions: dict) -> str:
+    return ("Read the INPUT at the end and answer every question. Reply with JSON only.\n\n"
+            f"QUESTIONS:\n{_questions_first(questions)}\n\nINPUT:\n{input_text}")
+
+
+def gemma_qf(input_text: str, questions: dict) -> dict:
+    return gemma(input_text, questions, _qf_prompt(input_text, questions))
+
+
+# --------------------------------------------------------------------------
+# 2b. The same Gemma, read by label probabilities instead of generating text
+# --------------------------------------------------------------------------
+LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def _labels(q: dict) -> dict:
+    """Single-token label shown to the model -> option it stands for."""
+    if q["type"] == "noul":
+        return {"yes": True, "no": False}
+    if q["type"] == "choice":
+        return dict(zip(LETTERS, q["criteria"], strict=False))
+    return {str(i): i for i in range(len(q["criteria"]))}
+
+
+def _label_prompt(input_text: str, questions: dict, key: str) -> str:
+    lines = ["Read the INPUT, then answer one of these questions with its label only.", ""]
+    for k, q in questions.items():
+        lines.append(f"{k}: {q['instructions']}")
+        c = q.get("criteria") or {}
+        if q["type"] == "noul":
+            desc = {"yes": c.get("true_description"), "no": c.get("false_description")}
+        elif q["type"] == "choice":
+            desc = {lab: f"{opt}. {c[opt] or ''}".strip() for lab, opt in _labels(q).items()}
+        else:
+            desc = dict(enumerate(c))
+        lines += [f"  {lab} = {d}" if d else f"  {lab}" for lab, d in desc.items()]
+    return "\n".join([*lines, "", "INPUT:", input_text, "", f"Answer the question: {key}"])
+
+
+def _label_probs(top: list, labels: dict) -> dict:
+    """Softmax over the allowed labels only. A label outside the returned top-N gets 0."""
+    lp = {t["token"]: t["logprob"] for t in reversed(top)}
+    raw = {opt: math.exp(lp[lab]) if lab in lp else 0.0 for lab, opt in labels.items()}
+    total = sum(raw.values())
+    if not total:
+        raise RuntimeError("no allowed label among the returned tokens")
+    return {opt: p / total for opt, p in raw.items()}
+
+
+def gemma_probs(input_text: str, questions: dict) -> dict:
+    t0 = time.perf_counter()
+    answers, n_in, n_eval, mass = {}, 0, 0, {}
+    for key, q in questions.items():
+        r = _http.post(f"{GEMMA_URL}/apply-template", json={
+            "messages": [{"role": "user", "content": _label_prompt(input_text, questions, key)}],
+            "chat_template_kwargs": {"enable_thinking": False}})
+        r.raise_for_status()
+        labels = _labels(q)
+        p, body = _read(r.json()["prompt"], labels)
+        top = body["completion_probabilities"][0]["top_logprobs"]
+        mass[key] = sum(math.exp(t["logprob"]) for t in top if t["token"] in labels)
+        n_in += body["tokens_evaluated"]
+        n_eval += body["timings"]["prompt_n"]
+        answers[key] = _to_answer(q, p)
+    return {"answers": answers,
+            "usage": {"total_input_tokens": n_in, "total_output_tokens": 0,
+                      "evaluated_input_tokens": n_eval, "label_mass": mass},
+            "latency_s": time.perf_counter() - t0}
+
+
+# --------------------------------------------------------------------------
+# 2c. Label probabilities read inside the JSON answer Gemma would have written
+# --------------------------------------------------------------------------
+def _json_slot(key: str, q: dict, first: bool) -> tuple[str, dict, str]:
+    """(text up to the value, next token -> option, text after the value)."""
+    head = ("{\n  " if first else ",\n  ") + f'"{key}":'
+    if q["type"] == "noul":
+        return head, {" true": True, " false": False}, ""
+    if q["type"] == "choice":  # assumes each option starts with its own token
+        return head + ' "', {o: o for o in q["criteria"]}, '"'
+    return head + " ", {str(i): i for i in range(len(q["criteria"]))}, ""
+
+
+def _read(prompt: str, labels: dict) -> tuple[dict, dict]:
+    r = _http.post(f"{GEMMA_URL}/completion", json={
+        "prompt": prompt, "n_predict": 1, "n_probs": 200, "temperature": 0,
+        "cache_prompt": True, **_lora()})
+    r.raise_for_status()
+    body = r.json()
+    return _label_probs(body["completion_probabilities"][0]["top_logprobs"], labels), body
+
+
+def _to_answer(q: dict, p: dict) -> dict:
+    a = {"type": q["type"], "confidence": max(p.values())}
+    if q["type"] == "noul":
+        return a | {"noul": p[True]}
+    if q["type"] == "choice":
+        return a | {"choice": max(p, key=p.get), "probabilities": p}
+    return a | {"score": sum(i * v for i, v in p.items()), "probabilities": p}
+
+
+def gemma_jp(input_text: str, questions: dict, user: str | None = None) -> dict:
+    """Same prompt and same JSON as gemma(), but the fixed text is supplied and only the
+    values are read, one forward pass each. Each pick is written in before the next read,
+    so the answers are the ones gemma() generates, with probabilities."""
+    t0 = time.perf_counter()
+    r = _http.post(f"{GEMMA_URL}/apply-template", json={
+        "messages": [{"role": "user", "content": user or _prompt(input_text, questions)}],
+        "chat_template_kwargs": {"enable_thinking": False}})
+    r.raise_for_status()
+    prompt = r.json()["prompt"]
+    answers, n_in, n_eval = {}, 0, 0
+    for i, (key, q) in enumerate(questions.items()):
+        head, labels, tail = _json_slot(key, q, first=i == 0)
+        prompt += head
+        p, body = _read(prompt, labels)
+        n_in += body["tokens_evaluated"]
+        n_eval += body["timings"]["prompt_n"]
+        answers[key] = _to_answer(q, p)
+        best = max(p, key=p.get)
+        prompt += next(t for t, o in labels.items() if o == best) + tail
+    return {"answers": answers,
+            "usage": {"total_input_tokens": n_in, "total_output_tokens": 0, "evaluated_input_tokens": n_eval},
+            "latency_s": time.perf_counter() - t0}
+
+
+def gemma_jp_qf(input_text: str, questions: dict) -> dict:
+    return gemma_jp(input_text, questions, _qf_prompt(input_text, questions))
 
 
 # --------------------------------------------------------------------------
@@ -233,7 +382,9 @@ def decisions2(input_text: str, questions: dict) -> dict:
 # "decisions" follows DECISION_MODEL; decisions1/decisions2 pin a version, so one
 # run can interleave both.
 BACKENDS = {"decisions": decisions, "decisions1": decisions1, "decisions2": decisions2,
-            "gemma": gemma, "flashlite": flashlite, "flash": flash, "hydrogen": hydrogen}
+            "gemma": gemma, "gemma_qf": gemma_qf,
+            "gemma_probs": gemma_probs, "gemma_jp": gemma_jp, "gemma_jp_qf": gemma_jp_qf,
+            "flashlite": flashlite, "flash": flash, "hydrogen": hydrogen}
 
 
 def pick(answer: dict):

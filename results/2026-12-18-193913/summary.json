@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "when": "2026-12-18-193913",
+    "decision_model": "gemini-decision-2",
+    "flashlite_model": "gemini-3.5-flash-lite",
+    "flash_model": "gemini-3.8-flash",
+    "hydrogen_model": "gemini-4-hydrogen",
+    "gemma_model": "/home/xbill/models/gemma-4-E2B-it-qat-q4_0-exact-v2/gemma-4-E2B-it-q4_0-exact.gguf",
+    "gemma_where": "i5-1340P igpu llama-server, Vulkan/CPU build 7182ef71e, --swa-full",
+    "seed": 7,
+    "backends": [
+      "gemma_probs"
+    ]
+  },
+  "tickets": 48,
+  "backends": {
+    "gemma_probs": {
+      "calls": 48,
+      "errors": 0,
+      "latency_s": {
+        "median": 0.5654755730001852,
+        "p90": 0.6290461857001901,
+        "min": 0.5036084339999434,
+        "max": 0.6880484329994943
+      },
+      "input_tokens_total": 39402,
+      "output_tokens_total": 0,
+      "accuracy": {
+        "dept": {
+          "correct": 40,
+          "of": 48,
+          "rate": 0.8333333333333334
+        },
+        "wants_refund": {
+          "correct": 42,
+          "of": 48,
+          "rate": 0.875
+        },
+        "urgency": {
+          "correct": 30,
+          "of": 48,
+          "rate": 0.625
+        },
+        "urgency_within_one": {
+          "correct": 48,
+          "of": 48,
+          "rate": 1.0
+        },
+        "all_three": {
+          "correct": 25,
+          "of": 48,
+          "rate": 0.5208333333333334
+        }
+      },
+      "by_confidence": {
+        "dept": {
+          "conf>=0.7": {
+            "n": 44,
+            "correct": 38
+          },
+          "conf<0.7": {
+            "n": 4,
+            "correct": 2
+          }
+        },
+        "wants_refund": {
+          "conf>=0.7": {
+            "n": 41,
+            "correct": 38
+          },
+          "conf<0.7": {
+            "n": 7,
+            "correct": 4
+          }
+        },
+        "urgency": {
+          "conf>=0.7": {
+            "n": 27,
+            "correct": 19
+          },
+          "conf<0.7": {
+            "n": 21,
+            "correct": 11
+          }
+        }
+      }
+    }
+  }
+}

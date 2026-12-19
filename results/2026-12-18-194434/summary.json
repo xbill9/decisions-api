@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "when": "2026-12-18-194434",
+    "decision_model": "gemini-decision-2",
+    "flashlite_model": "gemini-3.5-flash-lite",
+    "flash_model": "gemini-3.8-flash",
+    "hydrogen_model": "gemini-4-hydrogen",
+    "gemma_model": "/home/xbill/models/gemma-4-E2B-it-qat-q4_0-exact-v2/gemma-4-E2B-it-q4_0-exact.gguf",
+    "gemma_where": "i5-1340P cpu llama-server, Vulkan/CPU build 7182ef71e, --swa-full",
+    "seed": 7,
+    "backends": [
+      "gemma_probs"
+    ]
+  },
+  "tickets": 48,
+  "backends": {
+    "gemma_probs": {
+      "calls": 48,
+      "errors": 0,
+      "latency_s": {
+        "median": 0.8381040704998668,
+        "p90": 0.8729060098997252,
+        "min": 0.6564551829997072,
+        "max": 0.920039187999464
+      },
+      "input_tokens_total": 39402,
+      "output_tokens_total": 0,
+      "accuracy": {
+        "dept": {
+          "correct": 40,
+          "of": 48,
+          "rate": 0.8333333333333334
+        },
+        "wants_refund": {
+          "correct": 43,
+          "of": 48,
+          "rate": 0.8958333333333334
+        },
+        "urgency": {
+          "correct": 29,
+          "of": 48,
+          "rate": 0.6041666666666666
+        },
+        "urgency_within_one": {
+          "correct": 47,
+          "of": 48,
+          "rate": 0.9791666666666666
+        },
+        "all_three": {
+          "correct": 25,
+          "of": 48,
+          "rate": 0.5208333333333334
+        }
+      },
+      "by_confidence": {
+        "dept": {
+          "conf>=0.7": {
+            "n": 44,
+            "correct": 38
+          },
+          "conf<0.7": {
+            "n": 4,
+            "correct": 2
+          }
+        },
+        "wants_refund": {
+          "conf>=0.7": {
+            "n": 45,
+            "correct": 42
+          },
+          "conf<0.7": {
+            "n": 3,
+            "correct": 1
+          }
+        },
+        "urgency": {
+          "conf>=0.7": {
+            "n": 26,
+            "correct": 18
+          },
+          "conf<0.7": {
+            "n": 22,
+            "correct": 11
+          }
+        }
+      }
+    }
+  }
+}

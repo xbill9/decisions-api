@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import random
 import statistics
 from pathlib import Path
@@ -48,6 +49,8 @@ def run(backends: list[str], out: Path, seed: int) -> list[dict]:
                     row["latency_s"] = res["latency_s"]
                     row["usage"] = res["usage"]
                     row["pred"] = {k: pick(a) for k, a in res["answers"].items()}
+                    row["probabilities"] = {k: a.get("probabilities", a.get("noul"))
+                                            for k, a in res["answers"].items()}
                     row["confidence"] = {k: a.get("confidence") for k, a in res["answers"].items()}
                 except Exception as e:  # noqa: BLE001 -- record and keep going
                     row["error"] = str(e)[:300]
@@ -87,6 +90,7 @@ def summarize(rows: list[dict], backends: list[str]) -> dict:
 
         if b == "decisions":
             d["cost_usd"] = d["input_tokens_total"] * PRICE_PER_M_INPUT / 1e6
+        if ok and all(r["confidence"][q] is not None for r in ok for q in QUESTIONS):
             # Does the confidence score separate right answers from wrong ones?
             split = {}
             for q in QUESTIONS:
@@ -118,7 +122,7 @@ def to_markdown(s: dict, meta: dict) -> str:
     bs = list(s["backends"])
     L = [f"# Decisions API vs generative backends — {meta['when']}", ""]
     L.append(f"{s['tickets']} hand-labeled support tickets, 3 questions each, one request per ticket per backend.")
-    L.append(f"Models: decisions=`{meta['decision_model']}`, gemma=`{meta['gemma_model']}` on local CPU llama-server, "
+    L.append(f"Models: decisions=`{meta['decision_model']}`, gemma=`{meta['gemma_model']}` on {meta['gemma_where']}, "
              f"flashlite=`{meta['flashlite_model']}`, flash=`{meta['flash_model']}`, "
              f"hydrogen=`{meta['hydrogen_model']}`.")
     L.append("")
@@ -140,10 +144,13 @@ def to_markdown(s: dict, meta: dict) -> str:
     if dd:
         L += ["", (f"Decisions API cost for the run: ${dd['cost_usd']:.6f} "
                    f"({dd['input_tokens_total']:,} input tokens at ${PRICE_PER_M_INPUT}/1M).")]
-        L += ["", f"Decisions API, split by its confidence score (threshold {CONF}):", ""]
+    for b in bs:
+        if "by_confidence" not in s["backends"][b]:
+            continue
+        L += ["", f"{b}, split by its confidence score (threshold {CONF}):", ""]
         L.append("| question | confident: correct/n | unsure: correct/n |")
         L.append("|---|---|---|")
-        for q, v in dd["by_confidence"].items():
+        for q, v in s["backends"][b]["by_confidence"].items():
             hi, lo = v[f"conf>={CONF}"], v[f"conf<{CONF}"]
             L.append(f"| {q} | {hi['correct']}/{hi['n']} | {lo['correct']}/{lo['n']} |")
     for b in bs:
@@ -167,11 +174,13 @@ def main():
 
     from decide import GEMMA_URL
     gemma_model = None
-    if "gemma" in backends:
+    if any(b.startswith("gemma") for b in backends):
         gemma_model = httpx.get(f"{GEMMA_URL}/v1/models").json()["data"][0]["id"]
     meta = {"when": when, "decision_model": DECISION_MODEL, "flashlite_model": FLASHLITE_MODEL,
             "flash_model": FLASH_MODEL, "hydrogen_model": HYDROGEN_MODEL,
-            "gemma_model": gemma_model, "seed": a.seed, "backends": backends}
+            "gemma_model": gemma_model,
+            "gemma_where": os.environ.get("GEMMA_WHERE", "local CPU llama-server"),
+            "seed": a.seed, "backends": backends}
     rows = run(backends, out, a.seed)
     s = summarize(rows, backends)
     (out / "summary.json").write_text(json.dumps({"meta": meta, **s}, indent=2))

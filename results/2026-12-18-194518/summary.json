@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "when": "2026-12-18-194518",
+    "decision_model": "gemini-decision-2",
+    "flashlite_model": "gemini-3.5-flash-lite",
+    "flash_model": "gemini-3.8-flash",
+    "hydrogen_model": "gemini-4-hydrogen",
+    "gemma_model": "/home/xbill/models/gemma-4-E2B-it-qat-q4_0-exact-v2/gemma-4-E2B-it-q4_0-exact.gguf",
+    "gemma_where": "i5-1340P cpu llama-server, Vulkan/CPU build 7182ef71e, --swa-full",
+    "seed": 7,
+    "backends": [
+      "gemma_qf"
+    ]
+  },
+  "tickets": 48,
+  "backends": {
+    "gemma_qf": {
+      "calls": 48,
+      "errors": 0,
+      "latency_s": {
+        "median": 2.346092527500332,
+        "p90": 2.4274878094004633,
+        "min": 2.189664609000829,
+        "max": 2.491904397000326
+      },
+      "input_tokens_total": 13966,
+      "output_tokens_total": 1680,
+      "accuracy": {
+        "dept": {
+          "correct": 41,
+          "of": 48,
+          "rate": 0.8541666666666666
+        },
+        "wants_refund": {
+          "correct": 48,
+          "of": 48,
+          "rate": 1.0
+        },
+        "urgency": {
+          "correct": 37,
+          "of": 48,
+          "rate": 0.7708333333333334
+        },
+        "urgency_within_one": {
+          "correct": 47,
+          "of": 48,
+          "rate": 0.9791666666666666
+        },
+        "all_three": {
+          "correct": 33,
+          "of": 48,
+          "rate": 0.6875
+        }
+      }
+    }
+  }
+}

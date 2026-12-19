@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "when": "2026-12-18-195223",
+    "decision_model": "gemini-decision-2",
+    "flashlite_model": "gemini-3.5-flash-lite",
+    "flash_model": "gemini-3.8-flash",
+    "hydrogen_model": "gemini-4-hydrogen",
+    "gemma_model": "/home/xbill/models/gemma-4-E2B-it-qat-q4_0-exact-v2/gemma-4-E2B-it-q4_0-exact.gguf",
+    "gemma_where": "i5-1340P cpu llama-server, Vulkan/CPU build 7182ef71e, --swa-full",
+    "seed": 7,
+    "backends": [
+      "gemma_jp"
+    ]
+  },
+  "tickets": 48,
+  "backends": {
+    "gemma_jp": {
+      "calls": 48,
+      "errors": 0,
+      "latency_s": {
+        "median": 4.255040309499236,
+        "p90": 4.341875098999116,
+        "min": 4.1571262029992795,
+        "max": 4.383449708000626
+      },
+      "input_tokens_total": 43866,
+      "output_tokens_total": 0,
+      "accuracy": {
+        "dept": {
+          "correct": 42,
+          "of": 48,
+          "rate": 0.875
+        },
+        "wants_refund": {
+          "correct": 46,
+          "of": 48,
+          "rate": 0.9583333333333334
+        },
+        "urgency": {
+          "correct": 39,
+          "of": 48,
+          "rate": 0.8125
+        },
+        "urgency_within_one": {
+          "correct": 48,
+          "of": 48,
+          "rate": 1.0
+        },
+        "all_three": {
+          "correct": 36,
+          "of": 48,
+          "rate": 0.75
+        }
+      },
+      "by_confidence": {
+        "dept": {
+          "conf>=0.7": {
+            "n": 44,
+            "correct": 41
+          },
+          "conf<0.7": {
+            "n": 4,
+            "correct": 1
+          }
+        },
+        "wants_refund": {
+          "conf>=0.7": {
+            "n": 47,
+            "correct": 46
+          },
+          "conf<0.7": {
+            "n": 1,
+            "correct": 0
+          }
+        },
+        "urgency": {
+          "conf>=0.7": {
+            "n": 41,
+            "correct": 33
+          },
+          "conf<0.7": {
+            "n": 7,
+            "correct": 6
+          }
+        }
+      }
+    }
+  }
+}

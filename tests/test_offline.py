@@ -221,3 +221,32 @@ def test_gemini_backends_send_schema_and_thinking_level(mock_http):
         assert body["generationConfig"]["thinkingConfig"] == {"thinkingLevel": level}
         assert body["generationConfig"]["responseJsonSchema"] == decide._schema(QUESTIONS)
         assert out["usage"] == {"total_input_tokens": 280, "total_output_tokens": 55}  # thinking counted as output
+
+
+# --- Gemma read by label probabilities -----------------------------------------
+def test_label_probs_renormalise_over_allowed_labels_only():
+    import math
+    top = [{"token": "The", "logprob": math.log(0.5)}, {"token": "yes", "logprob": math.log(0.3)},
+           {"token": "no", "logprob": math.log(0.1)}]
+    p = decide._label_probs(top, {"yes": True, "no": False})
+    assert p[True] == pytest.approx(0.75) and p[False] == pytest.approx(0.25)
+    with pytest.raises(RuntimeError):
+        decide._label_probs(top[:1], {"yes": True, "no": False})
+
+
+def test_label_prompts_share_a_prefix_and_keep_the_ticket_last():
+    ps = [decide._label_prompt("TICKET", QUESTIONS, k) for k in QUESTIONS]
+    heads = {p.rsplit("Answer the question:", 1)[0] for p in ps}
+    assert len(heads) == 1 and "A = billing." in ps[0] and "2 = high" in ps[0]
+    qf = decide._questions_first(QUESTIONS)
+    assert '"dept"' in qf and "\0" not in qf
+
+
+def test_json_slots_spell_the_json_gemma_writes():
+    vals = {"dept": "billing", "wants_refund": " true", "urgency": "1"}
+    text = ""
+    for i, (k, q) in enumerate(QUESTIONS.items()):
+        head, labels, tail = decide._json_slot(k, q, first=i == 0)
+        assert vals[k] in labels
+        text += head + vals[k] + tail
+    assert text + "\n}" == '{\n  "dept": "billing",\n  "wants_refund": true,\n  "urgency": 1\n}'
