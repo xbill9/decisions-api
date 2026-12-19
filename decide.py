@@ -29,6 +29,7 @@ import json
 import math
 import os
 import time
+from functools import lru_cache
 from pathlib import Path
 
 import httpx
@@ -213,6 +214,8 @@ def _labels(q: dict) -> dict:
     if q["type"] == "noul":
         return {"yes": True, "no": False}
     if q["type"] == "choice":
+        if len(q["criteria"]) > len(LETTERS):
+            raise ValueError("more options than letters")
         return dict(zip(LETTERS, q["criteria"], strict=False))
     return {str(i): i for i in range(len(q["criteria"]))}
 
@@ -267,11 +270,11 @@ def gemma_probs(input_text: str, questions: dict) -> dict:
 # 2c. Label probabilities read inside the JSON answer Gemma would have written
 # --------------------------------------------------------------------------
 def _json_slot(key: str, q: dict, first: bool) -> tuple[str, dict, str]:
-    """(text up to the value, next token -> option, text after the value)."""
+    """(text up to the value, value text -> option, text after the value)."""
     head = ("{\n  " if first else ",\n  ") + f'"{key}":'
     if q["type"] == "noul":
         return head, {" true": True, " false": False}, ""
-    if q["type"] == "choice":  # assumes each option starts with its own token
+    if q["type"] == "choice":
         return head + ' "', {o: o for o in q["criteria"]}, '"'
     return head + " ", {str(i): i for i in range(len(q["criteria"]))}, ""
 
@@ -283,6 +286,54 @@ def _read(prompt: str, labels: dict) -> tuple[dict, dict]:
     r.raise_for_status()
     body = r.json()
     return _label_probs(body["completion_probabilities"][0]["top_logprobs"], labels), body
+
+
+def _shared_start(pieces: dict, tail: str) -> str:
+    """Opening text every value has in common, in whole tokens."""
+    v, seq = next(iter(pieces.items()))
+    n = len(v + tail) - len("".join(seq))
+    if n < 0 or not (v + tail).endswith("".join(seq)):
+        raise RuntimeError(f"tokens of {v!r} start before the value")
+    return v[:n]
+
+
+@lru_cache(maxsize=256)
+def _pieces(head: str, values: tuple, tail: str) -> dict:
+    """value -> its tokens, as the model sees them after `head`."""
+    def tok(text):
+        r = _http.post(f"{GEMMA_URL}/tokenize", json={"content": text, "with_pieces": True})
+        r.raise_for_status()
+        return [t["piece"] for t in r.json()["tokens"]]
+    seqs = {v: tok(head + v + tail) for v in values}
+    first = next(iter(seqs.values()))
+    n = next((i for i in range(len(first)) if len({tuple(x[: i + 1]) for x in seqs.values()}) > 1), 0)
+    return {v: tuple(x[n:]) for v, x in seqs.items()}
+
+
+def _read_values(prompt: str, pieces: dict) -> tuple[dict, int, int]:
+    """Probability of each value. Values that share their opening tokens take one more read per shared opening.
+    Returns (value -> probability, prompt tokens, tokens evaluated)."""
+    out, n_in, n_eval, todo = {}, 0, 0, [("", 1.0, pieces)]
+    while todo:
+        done, mass, group = todo.pop()
+        heads = {}
+        for v, seq in group.items():
+            heads.setdefault(seq[0] if seq else "", {})[v] = seq[1:]
+        if len(heads) == 1 and len(group) > 1:  # no choice at this token
+            (h, sub), = heads.items()
+            todo.append((done + h, mass, sub))
+            continue
+        p, body = _read(prompt + done, {h: h for h in heads})
+        n_in += body["tokens_evaluated"]
+        n_eval += body["timings"]["prompt_n"]
+        for h, sub in heads.items():
+            if len(sub) == 1:
+                out[next(iter(sub))] = mass * p[h]
+            elif mass * p[h] < 1e-4:  # too unlikely to be worth splitting
+                out |= dict.fromkeys(sub, mass * p[h] / len(sub))
+            else:
+                todo.append((done + h, mass * p[h], sub))
+    return out, n_in, n_eval
 
 
 def _to_answer(q: dict, p: dict) -> dict:
@@ -306,14 +357,16 @@ def gemma_jp(input_text: str, questions: dict, user: str | None = None) -> dict:
     prompt = r.json()["prompt"]
     answers, n_in, n_eval = {}, 0, 0
     for i, (key, q) in enumerate(questions.items()):
-        head, labels, tail = _json_slot(key, q, first=i == 0)
-        prompt += head
-        p, body = _read(prompt, labels)
-        n_in += body["tokens_evaluated"]
-        n_eval += body["timings"]["prompt_n"]
-        answers[key] = _to_answer(q, p)
-        best = max(p, key=p.get)
-        prompt += next(t for t, o in labels.items() if o == best) + tail
+        head, values, tail = _json_slot(key, q, first=i == 0)
+        pieces = _pieces(head, tuple(values), tail)
+        shared = _shared_start(pieces, tail)
+        prompt += head + shared
+        by_value, a_in, a_eval = _read_values(prompt, pieces)
+        n_in += a_in
+        n_eval += a_eval
+        best = max(by_value, key=by_value.get)
+        answers[key] = _to_answer(q, {values[v]: x for v, x in by_value.items()})
+        prompt += best[len(shared):] + tail
     return {"answers": answers,
             "usage": {"total_input_tokens": n_in, "total_output_tokens": 0, "evaluated_input_tokens": n_eval},
             "latency_s": time.perf_counter() - t0}

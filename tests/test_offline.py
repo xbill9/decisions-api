@@ -250,3 +250,22 @@ def test_json_slots_spell_the_json_gemma_writes():
         assert vals[k] in labels
         text += head + vals[k] + tail
     assert text + "\n}" == '{\n  "dept": "billing",\n  "wants_refund": true,\n  "urgency": 1\n}'
+
+
+def test_values_with_shared_opening_tokens_are_split(monkeypatch):
+    pieces = {"alarm_set": ("alarm", "_set", '"'), "alarm_off": ("alarm", "_off", '"'), "play": ("play", '"')}
+    table = {"P": {"alarm": 0.8, "play": 0.2}, "Palarm": {"_set": 0.25, "_off": 0.75}}
+
+    def read(prompt, labels):
+        assert set(labels) == set(table[prompt])
+        return table[prompt], {"tokens_evaluated": 1, "timings": {"prompt_n": 1}}
+
+    monkeypatch.setattr(decide, "_read", read)
+    p, n, _ = decide._read_values("P", pieces)
+    assert n == 2
+    assert p == pytest.approx({"alarm_set": 0.2, "alarm_off": 0.6, "play": 0.2})
+
+
+def test_shared_start_is_the_common_whole_tokens():
+    assert decide._shared_start({"alarm_set": ("set", '"'), "alarm_off": ("off", '"')}, '"') == "alarm_"
+    assert decide._shared_start({"0": ("0",), "1": ("1",)}, "") == ""

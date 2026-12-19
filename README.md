@@ -143,6 +143,7 @@ forward pass each, instead of generating text. On a laptop's Iris Xe iGPU (i5-13
 `--swa-full`) it scores 33/48 all three at a 0.52 s median; generating the same JSON from the same prompt also scores
 33/48, at 2.45 s. Full table and method:
 [run report](https://github.com/xbill9/gemma4-dev/tree/main/local-llamacpp-i51340p-2b-q4_0/benchmarks/runs/2026-12-18-decide-agent-i51340p).
+Options may be several tokens long; each shared opening token costs one more read.
 Compare runs with `python3 compare_local.py LABEL=results/DIR ...`.
 
 #### Results (gemini-decision-1) — 2026-11-13

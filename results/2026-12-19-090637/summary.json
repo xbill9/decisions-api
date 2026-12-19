@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "when": "2026-12-19-090637",
+    "decision_model": "gemini-decision-2",
+    "flashlite_model": "gemini-3.5-flash-lite",
+    "flash_model": "gemini-3.8-flash",
+    "hydrogen_model": "gemini-4-hydrogen",
+    "gemma_model": "/home/xbill/models/gemma-4-E2B-it-qat-q4_0-exact-v2/gemma-4-E2B-it-q4_0-exact.gguf",
+    "gemma_where": "i5-1340P igpu llama-server 7182ef71e --swa-full",
+    "seed": 7,
+    "backends": [
+      "gemma_jp_qf"
+    ]
+  },
+  "tickets": 48,
+  "backends": {
+    "gemma_jp_qf": {
+      "calls": 48,
+      "errors": 0,
+      "latency_s": {
+        "median": 0.5741459709997798,
+        "p90": 0.6249364191004133,
+        "min": 0.48102978900169546,
+        "max": 0.6394765790009842
+      },
+      "input_tokens_total": 44298,
+      "output_tokens_total": 0,
+      "accuracy": {
+        "dept": {
+          "correct": 41,
+          "of": 48,
+          "rate": 0.8541666666666666
+        },
+        "wants_refund": {
+          "correct": 48,
+          "of": 48,
+          "rate": 1.0
+        },
+        "urgency": {
+          "correct": 37,
+          "of": 48,
+          "rate": 0.7708333333333334
+        },
+        "urgency_within_one": {
+          "correct": 47,
+          "of": 48,
+          "rate": 0.9791666666666666
+        },
+        "all_three": {
+          "correct": 33,
+          "of": 48,
+          "rate": 0.6875
+        }
+      },
+      "by_confidence": {
+        "dept": {
+          "conf>=0.7": {
+            "n": 45,
+            "correct": 40
+          },
+          "conf<0.7": {
+            "n": 3,
+            "correct": 1
+          }
+        },
+        "wants_refund": {
+          "conf>=0.7": {
+            "n": 48,
+            "correct": 48
+          },
+          "conf<0.7": {
+            "n": 0,
+            "correct": 0
+          }
+        },
+        "urgency": {
+          "conf>=0.7": {
+            "n": 46,
+            "correct": 35
+          },
+          "conf<0.7": {
+            "n": 2,
+            "correct": 2
+          }
+        }
+      }
+    }
+  }
+}
