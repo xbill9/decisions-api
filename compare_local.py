@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Compare bench.py runs: accuracy, latency, agreement, and how well confidence separates right from wrong.
 usage: python3 compare_local.py LABEL=RUN_DIR[:backend] ...   (the first is the reference for agreement)"""
-import json, statistics, sys
+import json
+import statistics
+import sys
 from math import comb
 
 QS = ("dept", "wants_refund", "urgency")
@@ -11,6 +13,10 @@ def load(spec):
     d, _, b = spec.partition(":")
     rows = [json.loads(x) for x in open(f"{d}/rows.jsonl")]
     return {r["ticket"]: r for r in rows if "error" not in r and (not b or r["backend"] == b)}
+
+
+def full(r):
+    return all(r["pred"][q] == r["gold"][q] for q in QS)
 
 
 def mcnemar(a, b):
@@ -28,8 +34,9 @@ def auc(rows):
 runs = dict(a.split("=", 1) for a in sys.argv[1:])
 R = {k: load(v) for k, v in runs.items()}
 ref_name, ref = next(iter(R.items()))
-full = lambda r: all(r["pred"][q] == r["gold"][q] for q in QS)
-print("| run | dept | refund | urgency | all three | answers right | median s |" + f" same as {ref_name} | conf>=0.7 right | conf<0.7 right | conf AUC | all-three vs {ref_name}: only it / only ref, p |")
+print("| run | dept | refund | urgency | all three | answers right | median s |"
+      f" same as {ref_name} | conf>=0.7 right | conf<0.7 right | conf AUC |"
+      f" all-three vs {ref_name}: only it / only ref, p |")
 print("|---" * 12 + "|")
 for k, rs in R.items():
     v = list(rs.values())
@@ -43,5 +50,7 @@ for k, rs in R.items():
     else:
         hi, lo = [x for p, x in c if p >= 0.7], [x for p, x in c if p < 0.7]
         conf = f"{sum(hi)}/{len(hi)} | {sum(lo)}/{len(lo)} | {auc(v):.3f}"
-    print(f"| {k} | " + " | ".join(f"{ok[q]}/{len(v)}" for q in QS) + f" | {sum(map(full, v))}/{len(v)} | {sum(ok.values())}/{3 * len(v)}"
-          f" | {statistics.median(r['latency_s'] for r in v):.3f} | {same}/{3 * len(v)} | {conf} | {a} / {b}, p={mcnemar(a, b):.2f} |")
+    print(f"| {k} | " + " | ".join(f"{ok[q]}/{len(v)}" for q in QS)
+          + f" | {sum(map(full, v))}/{len(v)} | {sum(ok.values())}/{3 * len(v)}"
+          f" | {statistics.median(r['latency_s'] for r in v):.3f} | {same}/{3 * len(v)} | {conf}"
+          f" | {a} / {b}, p={mcnemar(a, b):.2f} |")
